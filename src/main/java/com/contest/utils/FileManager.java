@@ -1,0 +1,3 @@
+package com.contest.utils;
+import java.io.*;import java.nio.file.*;import java.time.LocalDateTime;import java.util.List;
+public final class FileManager {private static final Path DIR=Path.of("exports");private FileManager(){} public static synchronized void log(String message){try{Files.createDirectories(DIR);Files.writeString(DIR.resolve("activity.log"),LocalDateTime.now()+" | "+message+System.lineSeparator(),StandardOpenOption.CREATE,StandardOpenOption.APPEND);}catch(IOException e){System.err.println("Log write failed: "+e.getMessage());}} public static void exportCsv(String name,List<String> rows)throws IOException{Files.createDirectories(DIR);Files.write(DIR.resolve(name),rows);}}

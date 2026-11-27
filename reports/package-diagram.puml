@@ -1,0 +1,17 @@
+@startuml
+package "com.contest" {
+ package model
+ package gui
+ package service
+ package database
+ package exceptions
+ package utils
+}
+gui ..> service
+service ..> model
+service ..> database
+service ..> exceptions
+service ..> utils
+model ..> java.time
+ database ..> java.sql
+@enduml

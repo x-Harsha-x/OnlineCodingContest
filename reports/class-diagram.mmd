@@ -1,0 +1,27 @@
+classDiagram
+  class User {<<abstract>> +int id +String name +String email +String passwordHash +dashboardTitle()* String}
+  class Admin
+  class Participant
+  class Contest {+int id +String title +String description +LocalDateTime startAt +LocalDateTime endAt}
+  class Problem {+int id +int contestId +String title +String description +int marks}
+  class TestCase {+int id +int problemId +String input +String expectedOutput}
+  class Submission {+String id +int participantId +int problemId +String language +String source +String status}
+  class AuthenticationService
+  class ContestManager
+  class ProblemManager
+  class SubmissionManager
+  class SubmissionEvaluator {+run() void}
+  class DatabaseConnection
+  class FileManager
+  User <|-- Admin
+  User <|-- Participant
+  Contest "1" --> "many" Problem
+  Problem "1" --> "many" TestCase
+  Participant "1" --> "many" Submission
+  Problem "1" --> "many" Submission
+  SubmissionManager ..> SubmissionEvaluator : submits Runnable
+  AuthenticationService ..> DatabaseConnection
+  ContestManager ..> DatabaseConnection
+  ProblemManager ..> DatabaseConnection
+  SubmissionManager ..> DatabaseConnection
+  SubmissionManager ..> FileManager
